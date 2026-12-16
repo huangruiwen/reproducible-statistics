@@ -1,0 +1,36 @@
+{
+  "case_id": "<来自 case.json 的输入标识，必填>",
+  "status": "complete | partial | failed",
+  "task_question": "<题目问题的原文概述>",
+  "sources": {
+    "input_files": ["<路径 + sha256>"],
+    "data_dictionary": "<字段语义/单位来源定位>"
+  },
+  "main_results": {
+    "descriptives": {"<变量>": {"n_valid": 0, "mean": 0, "median": 0, "std": 0,
+                                 "q1": 0, "q3": 0, "unit": "<单位>"}},
+    "assumption_checks": {"normality": {}, "homoscedasticity": {}},
+    "tests": {"<检验名>": {"statistic": 0, "df": 0, "p": 0, "method_reason": "<理由>"}},
+    "effect_sizes": {"<名称>": {"value": 0, "direction": "<解释>", "ci95": []}},
+    "confidence_intervals": {"<估计>": {"estimate": 0, "ci95": [], "level": 0.95, "method": "bootstrap"}},
+    "multiple_comparison": {"method": "Holm", "adjusted_p": [], "reject": []}
+  },
+  "evidence": {
+    "raw_snapshot": "<原始数据快照路径 + sha256>",
+    "cleaning_rules": [{"step": "", "rule": "", "affected_rows": 0, "reason": ""}],
+    "code_files": ["<脚本路径>"],
+    "versions": {"python": "", "numpy": "", "pandas": "", "scipy": ""},
+    "random_seed": 20240617,
+    "figures": ["<图片路径 + 选择理由>"]
+  },
+  "uncertainty": [
+    "<每项：来源/影响/是否需人工确认，如字段单位不明、缺失比例过高>"
+  ],
+  "anomalies": [
+    "<缺失、异常、查询失败、无法解释的结果，逐条说明>"
+  ],
+  "changes": [
+    "<相对原始输入的每次改动：时间/规则/条数/理由>"
+  ],
+  "interpretation": "<统计结论翻译：差异方向/大小/精度/统计显著vs实际意义/适用条件/剩余不确定性>"
+}
